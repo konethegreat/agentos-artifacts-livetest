@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentOS Artifacts</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07100c;
+      --card: #0e1a15;
+      --line: #1d2e26;
+      --ink: #edf7f1;
+      --muted: #8fa79b;
+      --accent: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 56px 24px 80px;
+      background:
+        radial-gradient(900px 500px at 15% 0%, rgba(52, 211, 153, 0.16), transparent 60%),
+        radial-gradient(700px 420px at 90% 10%, rgba(56, 189, 248, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    }
+    .wrap { width: min(1080px, 100%); margin: 0 auto; }
+    header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 { margin: 0; font-size: clamp(38px, 7vw, 72px); line-height: 0.95; letter-spacing: -0.03em; }
+    .lede { margin: 16px 0 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+    .tools { display: flex; align-items: center; gap: 10px; }
+    input {
+      width: 230px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 11px 16px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: rgba(14, 26, 21, 0.8);
+    }
+    input:focus { outline: 2px solid rgba(52, 211, 153, 0.3); border-color: var(--accent); }
+    .count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .grid { margin-top: 38px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 200px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01)), var(--card);
+      color: inherit;
+      text-decoration: none;
+      transition: transform 140ms ease, border-color 140ms ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(52, 211, 153, 0.5); }
+    .top { display: flex; align-items: center; justify-content: space-between; }
+    .dot { width: 28px; height: 28px; border-radius: 9px; background: linear-gradient(135deg, #34d399, #22d3ee); }
+    .kind { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    h2 { margin: 18px 0 8px; font-size: 22px; line-height: 1.15; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .meta { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; gap: 10px; font-size: 11px; color: #6c8679; }
+    .empty { padding: 40px; border: 1px dashed var(--line); border-radius: 18px; text-align: center; color: var(--muted); }
+    footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; color: #6c8679; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .hide { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">Published from AgentOS Studio</p>
+        <h1>Artifacts</h1>
+        <p class="lede">Small apps with permanent public URLs. Every card is a plain web page you can open in any browser, install as a window in Studio, and keep offline after the first visit.</p>
+      </div>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Find an artifact" aria-label="Find an artifact">
+        <span class="count">1 apps</span>
+      </div>
+    </header>
+    <section id="grid" class="grid">
+      <a class="card" href="a/live-publish/" data-name="Live publish"><div class="top"><span class="dot"></span><span class="kind">todo</span></div><h2>Live publish</h2><p>Publish pipeline check</p><div class="meta"><span>Updated 25 Nov 2026</span><span>5 files</span></div></a>
+    </section>
+    <footer>Built with <a href="https://github.com/konethegreat/agentos-studio">AgentOS Studio</a>. Each app keeps its data in your browser.</footer>
+  </div>
+  <script>
+    var search = document.querySelector("#search");
+    search.addEventListener("input", function () {
+      var query = search.value.trim().toLowerCase();
+      document.querySelectorAll(".card").forEach(function (card) {
+        var name = (card.getAttribute("data-name") || "").toLowerCase();
+        card.classList.toggle("hide", query.length > 0 && name.indexOf(query) === -1);
+      });
+    });
+  </script>
+</body>
+</html>

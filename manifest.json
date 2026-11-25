@@ -1,0 +1,15 @@
+{
+  "site": "AgentOS Artifacts",
+  "repo": "konethegreat/agentos-artifacts-livetest",
+  "generated_at": 1795636365,
+  "artifacts": [
+    {
+      "slug": "live-publish",
+      "name": "Live publish",
+      "description": "Publish pipeline check",
+      "template": "todo",
+      "path": "a/live-publish/",
+      "updated_at": 1795636356
+    }
+  ]
+}
