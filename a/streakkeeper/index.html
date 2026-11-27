@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streakkeeper - Offline Daily Habit Tracker</title>
+  <meta name="description" content="A calm offline habit tracker stored locally in your browser. Add habits, check each one once a day, and keep your streaks alive.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to habits</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="currentColor"/>
+          <path d="M18 33.5L27.5 43L46.5 22" fill="none" stroke="#FAF8F3" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="48" cy="44" r="5" fill="#E58E52"/>
+        </svg>
+        <div>
+          <h1 class="brand-title">Streakkeeper</h1>
+          <p id="today-date" class="today-date"></p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" type="button" class="btn btn-ghost btn-sm" aria-label="Switch color theme">
+          <span id="theme-label">Dark</span>
+        </button>
+        <button id="data-open-btn" type="button" class="btn btn-ghost btn-sm" aria-haspopup="dialog">Backup</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="storage-banner" class="storage-banner" role="alert" hidden>
+    <div class="container">
+      Local storage is unavailable in this browser window. Changes will stay active until this tab closes.
+    </div>
+  </div>
+
+  <main id="main-content" class="container main-stack">
+    <section id="summary-section" class="summary-card" aria-label="Today summary" hidden>
+      <div class="summary-top">
+        <div>
+          <h2 class="summary-heading">Today's progress</h2>
+          <p id="summary-subtitle" class="summary-subtitle">Check off each habit once today.</p>
+        </div>
+        <span id="summary-ratio" class="summary-ratio">0 / 0</span>
+      </div>
+      <div id="summary-progressbar" class="progress-track" role="progressbar" aria-label="Today's habit completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="summary-progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-label">Active streaks</span>
+          <strong id="stat-active-streaks" class="stat-value">0</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Longest current</span>
+          <strong id="stat-best-current" class="stat-value">0d</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Total check-ins</span>
+          <strong id="stat-total-ticks" class="stat-value">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="composer-card" aria-labelledby="composer-heading">
+      <h2 id="composer-heading" class="sr-only">Add a daily habit</h2>
+      <form id="habit-form" class="composer-form" novalidate>
+        <div class="composer-main">
+          <label for="habit-name" class="sr-only">Habit name</label>
+          <input id="habit-name" name="name" type="text" maxlength="80" autocomplete="off" placeholder="Add a daily habit (e.g. Walk 20 minutes)" required aria-describedby="habit-form-error">
+          <button type="submit" class="btn btn-primary">Add habit</button>
+        </div>
+        <div class="composer-meta">
+          <div class="field-inline">
+            <label for="habit-category" class="field-label">Category</label>
+            <select id="habit-category" name="category">
+              <option value="General">General</option>
+              <option value="Health">Health</option>
+              <option value="Focus">Focus</option>
+              <option value="Learning">Learning</option>
+              <option value="Mindfulness">Mindfulness</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+          <div class="field-inline field-grow">
+            <label for="habit-note" class="field-label">Cue</label>
+            <input id="habit-note" name="note" type="text" maxlength="120" autocomplete="off" placeholder="Optional reminder (e.g. After morning coffee)">
+          </div>
+        </div>
+        <p id="habit-form-error" class="form-error" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="toolbar-section" class="toolbar" aria-label="Filter and sort habits" hidden>
+      <div class="filter-tabs" role="group" aria-label="Filter by status">
+        <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">All <span class="tab-count" data-count="all">0</span></button>
+        <button type="button" class="filter-tab" data-filter="remaining" aria-pressed="false">Remaining <span class="tab-count" data-count="remaining">0</span></button>
+        <button type="button" class="filter-tab" data-filter="done" aria-pressed="false">Done today <span class="tab-count" data-count="done">0</span></button>
+        <button type="button" class="filter-tab" data-filter="archived" aria-pressed="false" hidden>Archived <span class="tab-count" data-count="archived">0</span></button>
+      </div>
+      <div class="toolbar-controls">
+        <div class="search-wrap">
+          <label for="search-input" class="sr-only">Search habits</label>
+          <input id="search-input" type="search" placeholder="Search habits..." autocomplete="off">
+        </div>
+        <div class="select-pair">
+          <label for="category-filter" class="sr-only">Filter by category</label>
+          <select id="category-filter">
+            <option value="all">All categories</option>
+            <option value="General">General</option>
+            <option value="Health">Health</option>
+            <option value="Focus">Focus</option>
+            <option value="Learning">Learning</option>
+            <option value="Mindfulness">Mindfulness</option>
+            <option value="Personal">Personal</option>
+          </select>
+          <label for="sort-select" class="sr-only">Sort habits</label>
+          <select id="sort-select">
+            <option value="created-asc">Order added</option>
+            <option value="streak-desc">Streak: high to low</option>
+            <option value="status">Remaining first</option>
+            <option value="name-asc">Name: A to Z</option>
+            <option value="created-desc">Newest first</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section id="empty-first-run" class="empty-card" aria-labelledby="empty-heading">
+      <span class="empty-kicker">Offline daily tracker</span>
+      <h2 id="empty-heading" class="empty-title">Keep daily habits simple and visible</h2>
+      <p class="empty-copy">Add the habits you want to show up for every day. Tick each habit once a day to extend its current streak. Everything stays in your browser's local storage with no account and no network needed.</p>
+      <ol class="steps-list">
+        <li><strong>Add a habit:</strong> Give it a clear daily action and an optional cue.</li>
+        <li><strong>Tick once per day:</strong> Tap the check button when you finish today's rep.</li>
+        <li><strong>Protect your streak:</strong> Each habit shows its live streak and last 7 days at a glance.</li>
+      </ol>
+      <div class="empty-actions">
+        <button id="start-focus-btn" type="button" class="btn btn-primary">Add your first habit</button>
+      </div>
+      <div class="starter-block">
+        <p class="starter-label">Or add a starter habit with one click:</p>
+        <div id="starter-chips" class="starter-chips"></div>
+      </div>
+    </section>
+
+    <section id="empty-filtered" class="empty-card empty-compact" hidden>
+      <h2 id="empty-filtered-title" class="empty-title">No matching habits</h2>
+      <p id="empty-filtered-desc" class="empty-copy">Try clearing your search or switching filters.</p>
+      <div class="empty-actions">
+        <button id="reset-filters-btn" type="button" class="btn btn-secondary">Show all habits</button>
+      </div>
+    </section>
+
+    <ul id="habit-list" class="habit-list" aria-label="Daily habits"></ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Saved locally in this browser. Works offline.</span>
+      <span class="shortcut-hint">Shortcuts: <kbd>n</kbd> new habit, <kbd>/</kbd> search</span>
+    </div>
+  </footer>
+
+  <dialog id="edit-dialog" class="modal" aria-labelledby="edit-dialog-title">
+    <form id="edit-form" class="modal-body" novalidate>
+      <div class="modal-header">
+        <h2 id="edit-dialog-title" class="modal-title">Edit habit</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Close dialog">x</button>
+      </div>
+      <input id="edit-id" type="hidden">
+      <div class="form-stack">
+        <div class="field-block">
+          <label for="edit-name" class="field-label">Habit name</label>
+          <input id="edit-name" type="text" maxlength="80" required autocomplete="off" aria-describedby="edit-form-error">
+        </div>
+        <div class="field-block">
+          <label for="edit-category" class="field-label">Category</label>
+          <select id="edit-category">
+            <option value="General">General</option>
+            <option value="Health">Health</option>
+            <option value="Focus">Focus</option>
+            <option value="Learning">Learning</option>
+            <option value="Mindfulness">Mindfulness</option>
+            <option value="Personal">Personal</option>
+          </select>
+        </div>
+        <div class="field-block">
+          <label for="edit-note" class="field-label">Cue (optional)</label>
+          <input id="edit-note" type="text" maxlength="120" autocomplete="off" placeholder="Optional reminder">
+        </div>
+        <p id="edit-form-error" class="form-error" role="alert" aria-live="polite"></p>
+      </div>
+      <div class="edit-stats">
+        <div><span class="stat-label">Current</span><strong id="edit-stat-current">0d</strong></div>
+        <div><span class="stat-label">Best</span><strong id="edit-stat-best">0d</strong></div>
+        <div><span class="stat-label">Total</span><strong id="edit-stat-total">0</strong></div>
+        <div><span class="stat-label">Started</span><strong id="edit-stat-since">-</strong></div>
+      </div>
+      <div class="modal-footer">
+        <button id="edit-archive-btn" type="button" class="btn btn-ghost">Archive</button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-secondary" data-close-dialog>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="data-dialog" class="modal" aria-labelledby="data-dialog-title">
+    <div class="modal-body">
+      <div class="modal-header">
+        <h2 id="data-dialog-title" class="modal-title">Local backup and data</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Close dialog">x</button>
+      </div>
+      <p class="modal-copy">Your habits and check-in history live only in this browser. Export a JSON file anytime to back up or move to another device.</p>
+      <div class="data-actions">
+        <div class="data-row">
+          <div>
+            <strong class="data-row-title">Export backup</strong>
+            <p class="data-row-desc">Download all habits and check-in dates as JSON.</p>
+          </div>
+          <button id="export-btn" type="button" class="btn btn-secondary">Export JSON</button>
+        </div>
+        <div class="data-row">
+          <div>
+            <strong class="data-row-title">Import backup</strong>
+            <p class="data-row-desc">Restore from a Streakkeeper JSON file.</p>
+          </div>
+          <label for="import-file" class="btn btn-secondary file-btn">Choose file</label>
+          <input id="import-file" type="file" accept="application/json,.json" class="sr-only">
+        </div>
+        <div class="data-row data-row-danger">
+          <div>
+            <strong class="data-row-title">Erase all data</strong>
+            <p class="data-row-desc">Remove all habits and history from this browser.</p>
+          </div>
+          <button id="clear-all-btn" type="button" class="btn btn-danger">Clear data</button>
+        </div>
+      </div>
+      <p id="data-feedback" class="form-error" role="alert" aria-live="polite"></p>
+      <div class="modal-footer">
+        <span></span>
+        <button type="button" class="btn btn-primary" data-close-dialog>Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-message"></span>
+    <button id="toast-undo-btn" type="button" class="toast-undo" hidden>Undo</button>
+  </div>
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
