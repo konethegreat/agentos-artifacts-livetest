@@ -1,15 +1,15 @@
 {
   "site": "AgentOS Artifacts",
   "repo": "konethegreat/agentos-artifacts-livetest",
-  "generated_at": 1795636536,
+  "generated_at": 1795776037,
   "artifacts": [
     {
-      "slug": "live-publish",
-      "name": "Live publish",
-      "description": "Publish pipeline check",
+      "slug": "live-customizer",
+      "name": "Live customizer",
+      "description": "Customizer turn check",
       "template": "todo",
-      "path": "a/live-publish/",
-      "updated_at": 1795636532
+      "path": "a/live-customizer/",
+      "updated_at": 1795776032
     }
   ]
 }

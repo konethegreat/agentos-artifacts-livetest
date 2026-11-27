@@ -1,4 +1,4 @@
-# Live publish
+# Live customizer
 
 A task list built with AgentOS Studio.
 
