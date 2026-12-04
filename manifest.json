@@ -1,7 +1,7 @@
 {
   "site": "AgentOS Artifacts",
   "repo": "konethegreat/agentos-artifacts-livetest",
-  "generated_at": 1796384692,
+  "generated_at": 1796386323,
   "artifacts": [
     {
       "slug": "fleet-mission-board",
@@ -9,7 +9,7 @@
       "description": "A three-column mission board with filters, drag and drop, a ship-rate meter and a saved accent color.",
       "template": "blank",
       "path": "a/fleet-mission-board/",
-      "updated_at": 1796384239
+      "updated_at": 1796384686
     }
   ]
 }
