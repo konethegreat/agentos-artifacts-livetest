@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fleet Mission Board</title>
+    <meta
+      name="description"
+      content="A small mission board for the work in flight: add a mission, move it across the board, ship it."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <p class="eyebrow">AgentOS artifact</p>
+        <h1>Fleet Mission Board</h1>
+        <p class="lede">
+          A calm board for the work in flight. Add a mission, drag it across the
+          columns, and watch the ship rate move. Everything saves in this browser.
+        </p>
+      </header>
+
+      <section class="pulse" aria-label="Board summary">
+        <div class="tile">
+          <span class="tile-label">Queued</span>
+          <strong class="tile-value" id="count-queued">0</strong>
+        </div>
+        <div class="tile">
+          <span class="tile-label">Running</span>
+          <strong class="tile-value" id="count-running">0</strong>
+        </div>
+        <div class="tile">
+          <span class="tile-label">Shipped</span>
+          <strong class="tile-value" id="count-shipped">0</strong>
+        </div>
+        <div class="tile tile-wide">
+          <div class="ship-head">
+            <span class="tile-label">Ship rate</span>
+            <strong class="tile-value tile-value-small" id="ship-rate">0%</strong>
+          </div>
+          <div
+            class="meter"
+            role="progressbar"
+            aria-label="Ship rate"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="ship-meter"
+          >
+            <span id="ship-fill"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Board controls">
+        <form class="add" id="add-form">
+          <label class="sr-only" for="mission-title">Mission title</label>
+          <input
+            id="mission-title"
+            name="title"
+            type="text"
+            maxlength="80"
+            placeholder="What is the next move?"
+            autocomplete="off"
+            required
+          />
+          <label class="sr-only" for="mission-repo">Repository</label>
+          <input
+            id="mission-repo"
+            name="repo"
+            type="text"
+            maxlength="40"
+            placeholder="repo (optional)"
+            autocomplete="off"
+          />
+          <button type="submit">Add mission</button>
+        </form>
+        <div class="filters" role="group" aria-label="Filter by status">
+          <button type="button" class="chip is-on" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="queued">Queued</button>
+          <button type="button" class="chip" data-filter="running">Running</button>
+          <button type="button" class="chip" data-filter="shipped">Shipped</button>
+        </div>
+        <div class="accents" role="group" aria-label="Accent color">
+          <button type="button" class="swatch swatch-emerald" data-accent="emerald" aria-label="Emerald accent"></button>
+          <button type="button" class="swatch swatch-sky" data-accent="sky" aria-label="Sky accent"></button>
+          <button type="button" class="swatch swatch-violet" data-accent="violet" aria-label="Violet accent"></button>
+          <button type="button" class="swatch swatch-amber" data-accent="amber" aria-label="Amber accent"></button>
+        </div>
+      </section>
+
+      <p class="live" id="live" role="status" aria-live="polite"></p>
+
+      <section class="board" id="board" aria-label="Mission board">
+        <article class="column" data-status="queued">
+          <header class="column-head">
+            <h2>Queued</h2>
+            <span class="column-count" id="badge-queued">0</span>
+          </header>
+          <div class="cards" data-drop="queued"></div>
+        </article>
+        <article class="column" data-status="running">
+          <header class="column-head">
+            <h2>Running</h2>
+            <span class="column-count" id="badge-running">0</span>
+          </header>
+          <div class="cards" data-drop="running"></div>
+        </article>
+        <article class="column" data-status="shipped">
+          <header class="column-head">
+            <h2>Shipped</h2>
+            <span class="column-count" id="badge-shipped">0</span>
+          </header>
+          <div class="cards" data-drop="shipped"></div>
+        </article>
+      </section>
+
+      <footer class="foot">
+        <p>
+          Saved in this browser only. The palette lives at the top of
+          <code>styles.css</code>; the seed missions live in <code>app.js</code>.
+        </p>
+        <button type="button" id="reset" class="linkish">Reset to the sample board</button>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

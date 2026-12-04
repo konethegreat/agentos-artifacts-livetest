@@ -1,15 +1,15 @@
 {
   "site": "AgentOS Artifacts",
   "repo": "konethegreat/agentos-artifacts-livetest",
-  "generated_at": 1795795799,
+  "generated_at": 1796384244,
   "artifacts": [
     {
-      "slug": "streakkeeper",
-      "name": "Streakkeeper",
-      "description": "Streakkeeper is an offline daily habit tracker with localStorage persistence, daily check-ins, live current and best streaks, 7-day history strips, filtering, sorting, and JSON backup.",
-      "template": "generated",
-      "path": "a/streakkeeper/",
-      "updated_at": 1795795793
+      "slug": "fleet-mission-board",
+      "name": "Fleet Mission Board",
+      "description": "A three-column mission board with filters, drag and drop, a ship-rate meter and a saved accent color.",
+      "template": "blank",
+      "path": "a/fleet-mission-board/",
+      "updated_at": 1796383675
     }
   ]
 }
